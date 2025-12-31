@@ -1,0 +1,16 @@
+{
+  "name": "starasiatech-book-rental",
+  "private": true,
+  "workspaces": [
+    "starasia-api",
+    "starasia-web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm -w starasia-api run dev\" \"npm -w starasia-web run dev\"",
+    "build": "npm -w starasia-api run build && npm -w starasia-web run build",
+    "lint": "npm -w starasia-web run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
